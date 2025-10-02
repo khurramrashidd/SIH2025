@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolam Art - Traditional Indian Rangoli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <i class="fas fa-dharmachakra logo-icon"></i>
+                Kolam Art
+            </a>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}" class="active">Home</a>
+                <a href="{{ url_for('gallery') }}">Gallery</a>
+                <a href="{{ url_for('learn') }}">Learn</a>
+                <a href="{{ url_for('puzzle') }}">Daily Puzzle</a>
+                <a href="#">Shop</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Discover the Art of Kolam</h1>
+            <p>Explore the ancient South Indian tradition of creating intricate geometric patterns to bring prosperity and beauty to your home.</p>
+            <div class="hero-buttons">
+                <a href="#drawing-tool-section" class="button primary">
+                    <i class="fas fa-play-circle"></i>
+                    Start Creating
+                </a>
+                <a href="{{ url_for('gallery') }}" class="button secondary">
+                    <i class="fas fa-images"></i>
+                    Explore Gallery
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore Kolam Art</h2>
+                <p>Discover different styles and techniques of this beautiful traditional art form</p>
+            </div>
+            <div class="card-container">
+                <div class="kolam-card">
+                    <img src="{{ url_for('static', filename='icons/icon_discover.png') }}" alt="Discover Kolam" class="kolam-icon">
+                    <h3>DISCOVER</h3>
+                    <p>Explore a vast collection of traditional and contemporary Kolam designs.</p>
+                    <a href="#" class="learn-more-button">
+                        Explore
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="kolam-card">
+                    <img src="{{ url_for('static', filename='icons/icon_create.png') }}" alt="Create Kolam" class="kolam-icon">
+                    <h3>CREATE</h3>
+                    <p>Design your own unique Kolams with our intuitive online tools.</p>
+                    <a href="#drawing-tool-section" class="learn-more-button">
+                        Create Now
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="kolam-card">
+                    <img src="{{ url_for('static', filename='icons/icon_learn.png') }}" alt="Learn Kolam" class="kolam-icon">
+                    <h3>LEARN</h3>
+                    <p>Dive into tutorials, history, and the cultural significance of Kolam art.</p>
+                    <a href="#" class="learn-more-button">
+                        Read More
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kolam-extractor-section" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kolam Principle Extractor</h2>
+                <p>Upload a Kolam image to extract its underlying patterns and code.</p>
+            </div>
+            <div class="extractor-tool-panel">
+                <div class="upload-area" id="extractor-upload-area">
+                    <p><i class="fas fa-upload"></i> Drag and drop your Kolam image here</p>
+                    <input type="file" id="extractor-image-input" accept="image/*" style="display: none;">
+                    <button id="browse-files-btn" class="button primary small">Browse Files</button>
+                </div>
+                <p id="uploaded-file-name" style="text-align: center; margin-top: 10px; color: var(--gray);"></p>
+
+                <h3>Original Kolam</h3>
+                <div class="image-display-wrapper">
+                    <img id="original-kolam-display" src="" alt="Uploaded Kolam" style="display: none;">
+                </div>
+
+                <h3>Kolam Code (Grammar Layer)</h3>
+                <pre id="kolam-code-display" class="code-block"></pre>
+
+                <h3>Validation Checks</h3>
+                <ul id="validation-checks-list" class="validation-list"></ul>
+
+                <h3>Recreated Kolam</h3>
+                <div class="image-display-wrapper">
+                    <img id="recreated-kolam-display" src="" alt="Recreated Kolam" style="display: none;">
+                </div>
+
+                <h3>AI-Powered Insight</h3>
+                <div id="ai-insight-display" class="ai-insight-container">
+                    <p>Click "Get AI Insight" to generate an explanation of this Kolam's design principles.</p>
+                </div>
+
+                <div class="download-buttons">
+                    <button id="download-recreated-btn" class="button secondary small">Download Recreated</button>
+                    <button id="download-code-btn" class="button secondary small">Download Code</button>
+                    <button id="get-ai-insight-btn" class="button primary small">Get AI Insight</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="drawing-tool-section" class="section drawing-tool-wrapper">
+        <div class="container">
+            <div class="section-title">
+                <h2>Design Your Own Kolam!</h2>
+                <p>Unleash your creativity with our interactive Kolam drawing tool.</p>
+            </div>
+            <div class="toolbar">
+                <div class="tool-group">
+                    <label for="colorPicker">Color:</label>
+                    <input type="color" id="colorPicker" value="#FFFFFF">
+                </div>
+                <div class="tool-group">
+                    <label for="lineWidth">Stroke:</label>
+                    <input type="range" id="lineWidth" min="1" max="20" value="5">
+                </div>
+                <div class="tool-group">
+                    <label for="symmetry">Symmetry:</label>
+                    <select id="symmetry">
+                        <option value="1">None</option>
+                        <option value="2">2</option>
+                        <option value="4" selected>4</option>
+                        <option value="6">6</option>
+                        <option value="8">8</option>
+                        <option value="12">12</option>
+                    </select>
+                </div>
+                <div class="tool-group">
+                    <label for="dotGrid">Dot Grid (Pulli):</label>
+                    <select id="dotGrid">
+                        <option value="0">Off</option>
+                        <option value="3">3x3</option>
+                        <option value="5">5x5</option>
+                        <option value="7">7x7</option>
+                        <option value="9">9x9</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button id="clearBtn">Clear</button>
+                    <button id="downloadBtn">Download</button>
+                </div>
+            </div>
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Kolam Art</h3>
+                    <p>Preserving and promoting the beautiful tradition of South Indian rangoli art.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Gallery</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@kolamart.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Chennai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Kolam Art. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

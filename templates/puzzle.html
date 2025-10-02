@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Kolam Puzzle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <i class="fas fa-dharmachakra logo-icon"></i> Kolam Art
+            </a>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('gallery') }}">Gallery</a>
+                <a href="{{ url_for('learn') }}">Learn</a>
+                <a href="{{ url_for('puzzle') }}" class="active">Daily Puzzle</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="puzzle-title">Today's Kolam Puzzle</h2>
+                    <p id="puzzle-rules">Connect the dots to solve the puzzle!</p>
+                </div>
+
+                <div class="puzzle-container">
+                    <div id="puzzle-canvas-container">
+                        </div>
+                    <div class="puzzle-controls">
+                        <button id="reset-puzzle-btn" class="button secondary">Reset</button>
+                        <button id="check-puzzle-btn" class="button primary">Check Solution</button>
+                    </div>
+                    <p id="puzzle-feedback"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Kolam Art. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

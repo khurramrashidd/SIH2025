@@ -1,0 +1,12 @@
+Flask
+Flask-Cors
+numpy
+opencv-python-headless
+matplotlib
+networkx
+Pillow
+google-generativeai
+python-dotenv
+gunicorn
+torch
+torch-geometric
