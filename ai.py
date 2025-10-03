@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 # Load environment variables from a .env file
 load_dotenv()
-
+ 
 # Securely get the API key from environment variables
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
